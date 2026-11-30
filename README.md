@@ -12,19 +12,10 @@
 - qaesencryption.h/.cpp 你提供的库源码（已并入，可直接编译）
 
 ## 私有协议帧（大端）
-+--------+---------+------+-----------+--------+----------+---------------+--------------+
-| Magic  | Version | Type | Timestamp |  Seq   | PayLen   |  EncPayload   | HMAC-SHA256  |
-|  2 B   |  1 B    | 1 B  |   4 B     |  4 B   |  2 B     | IV(16)+密文   |    32 B      |
-+--------+---------+------+-----------+--------+----------+---------------+--------------+
+<img width="881" height="120" alt="image" src="https://github.com/user-attachments/assets/459fa2e4-c8b7-4b6b-8df0-dd86780318bb" />
 
 ## 通讯交互图
-上位机                          设备<br>
-   │── T_HELLO ──────────────────▶│<br>
-   │                               │ 生成 16B 随机 nonce（每次不同）<br>
-   │◀────────── T_CHALLENGE ──────│<br>
-   │ token = HMAC(macKey, nonce)   │<br>
-   │─────────── T_AUTH ──────────▶│ 校验 token == HMAC(macKey, nonce)<br>
-   │                               │ 通过 → 开始周期上报；失败 → 断开<br>
+<img width="600" height="180" alt="image" src="https://github.com/user-attachments/assets/395ce4b7-f2ab-4ad2-a23f-bb60cb85dd83" />
 1. 上位机 TCP 连接成功 -> 发 `HELLO`<br>
 2. 设备回 `CHALLENGE`（一次性随机数 nonce）<br>
 3. 上位机用 macKey 算 `HMAC(nonce)` 放进 `AUTH` 帧发回（Encrypt-then-MAC 全程加密）<br>

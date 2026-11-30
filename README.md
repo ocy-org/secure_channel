@@ -12,10 +12,10 @@
 - qaesencryption.h/.cpp 你提供的库源码（已并入，可直接编译）
 
 ## 私有协议帧（大端）
-<img width="881" height="120" alt="image" src="https://github.com/user-attachments/assets/459fa2e4-c8b7-4b6b-8df0-dd86780318bb" />
+<img width="881" height="120" alt="image" src="https://github.com/user-attachments/assets/459fa2e4-c8b7-4b6b-8df0-dd86780318bb" /><br>
 
 ## 通讯交互图
-<img width="600" height="180" alt="image" src="https://github.com/user-attachments/assets/395ce4b7-f2ab-4ad2-a23f-bb60cb85dd83" />
+<img width="600" height="180" alt="image" src="https://github.com/user-attachments/assets/395ce4b7-f2ab-4ad2-a23f-bb60cb85dd83" /><br>
 1. 上位机 TCP 连接成功 -> 发 `HELLO`<br>
 2. 设备回 `CHALLENGE`（一次性随机数 nonce）<br>
 3. 上位机用 macKey 算 `HMAC(nonce)` 放进 `AUTH` 帧发回（Encrypt-then-MAC 全程加密）<br>
